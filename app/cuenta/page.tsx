@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import PasswordInput from "@/components/PasswordInput";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function Cuenta() {
   const [p1, setP1] = useState("");
@@ -19,16 +21,17 @@ export default function Cuenta() {
 
   return (
     <main className="auth">
+      <ThemeToggle className="corner" />
       <form className="card" onSubmit={guardar}>
         <h1>Cambiar contraseña</h1>
         <div className="fgrid one">
           <div>
             <label htmlFor="p1">Contraseña nueva</label>
-            <input id="p1" type="password" autoComplete="new-password" value={p1} onChange={(e) => setP1(e.target.value)} />
+            <PasswordInput id="p1" autoComplete="new-password" value={p1} onChange={(e) => setP1(e.target.value)} />
           </div>
           <div>
             <label htmlFor="p2">Repetila</label>
-            <input id="p2" type="password" autoComplete="new-password" value={p2} onChange={(e) => setP2(e.target.value)} />
+            <PasswordInput id="p2" autoComplete="new-password" value={p2} onChange={(e) => setP2(e.target.value)} />
           </div>
         </div>
         <div className="row sec">

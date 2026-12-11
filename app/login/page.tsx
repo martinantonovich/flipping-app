@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import PasswordInput from "@/components/PasswordInput";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -35,6 +37,7 @@ export default function Login() {
 
   return (
     <main className="auth">
+      <ThemeToggle className="corner" />
       <form className="card" onSubmit={entrar}>
         <div className="brand dark">
           <i></i>Flipping de propiedades
@@ -47,7 +50,7 @@ export default function Login() {
           </div>
           <div>
             <label htmlFor="pass">Contraseña</label>
-            <input id="pass" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+            <PasswordInput id="pass" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
           </div>
         </div>
         <div className="row sec">

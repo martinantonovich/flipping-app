@@ -1,10 +1,12 @@
 "use client";
 
 import { createClient } from "@/lib/supabase/client";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function SinAcceso({ email, error }: { email: string; error?: string }) {
   return (
     <main className="auth">
+      <ThemeToggle className="corner" />
       <div className="card">
         <h1>Sin acceso</h1>
         <p>
