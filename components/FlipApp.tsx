@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { createClient } from "@/lib/supabase/client";
+import ThemeToggle from "@/components/ThemeToggle";
 
 let started = false;
 
@@ -24,6 +25,7 @@ export default function FlipApp({ userId, email }: { userId: string; email: stri
             <button id="bnew" type="button">
               + Proyecto
             </button>
+            <ThemeToggle className="hdr" />
           </div>
         </div>
         <nav id="nav"></nav>

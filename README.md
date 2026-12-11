@@ -22,6 +22,7 @@ Hacé todo con la cuenta de Supabase y de Vercel que vas a usar para la app. **N
 1. En el menú de la izquierda: **SQL Editor** → **New query**.
 2. Abrí el archivo [`supabase/migrations/0001_inicial.sql`](supabase/migrations/0001_inicial.sql) de este repo, copiá **todo** el contenido y pegalo.
 3. Tocá **Run**. Tiene que decir *Success. No rows returned*. (Si lo corrés dos veces no pasa nada.)
+4. Hacé lo mismo con [`supabase/migrations/0002_permisos.sql`](supabase/migrations/0002_permisos.sql) (nueva query, pegar, **Run**). Da a la app permiso para usar las tablas: desde 2026 Supabase no lo da solo.
 
 ### 3. Cerrar el registro público
 1. **Authentication** → **Sign In / Providers**.

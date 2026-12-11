@@ -98,3 +98,11 @@ input[data-k=n],input[data-k=dir]{min-width:150px}
 header .hrow .who{display:flex;gap:8px;align-items:center;color:#cfc8bd;font-size:14px}
 header .who a{color:#cfc8bd}
 .pick button{flex:none}
+/* tema y ojito */
+button.theme{background:transparent;color:var(--ink);border:1px solid var(--line);min-width:44px;padding:6px 10px;font-size:18px;line-height:1}
+button.theme.hdr{color:#f2eee8;border-color:#4a443d;background:transparent}
+button.theme.corner{position:fixed;top:14px;right:14px}
+.pass{position:relative}
+.pass input{padding-right:48px}
+.pass .eye{position:absolute;right:2px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:var(--mute);min-height:40px;min-width:44px;padding:0;display:grid;place-items:center}
+.pass .eye:hover{color:var(--ink)}
