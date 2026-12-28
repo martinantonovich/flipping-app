@@ -1,13 +1,23 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+
+function errorDeEnvio(error: { code?: string; status?: number; message: string }) {
+  if (error.code === "over_email_send_rate_limit")
+    return "Se llegó al límite de emails por hora. Esperá una hora y probá de nuevo.";
+  if (error.code === "email_address_not_authorized")
+    return "Supabase no puede mandar emails a esa dirección: falta configurar un servicio de email propio (ver README).";
+  if (!error.status) return "No se pudo conectar con el servidor. Revisá tu conexión y que el proyecto de Supabase no esté pausado.";
+  return `No se pudo mandar el email: ${error.message}`;
+}
 
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
+  const [enviando, setEnviando] = useState(false);
 
   async function entrar(e: React.FormEvent) {
     e.preventDefault();
@@ -22,15 +32,37 @@ export default function Login() {
     location.href = "/";
   }
 
+  // Si el link del email no sirvió, la app vuelve acá con ?error=link
+  useEffect(() => {
+    if (new URLSearchParams(location.search).get("error") === "link") {
+      setMsg(
+        "El link del email no sirvió: puede estar vencido o ya usado, o lo abriste en otro navegador. Pedí uno nuevo y abrilo en este mismo navegador."
+      );
+    }
+  }, []);
+
   async function olvide() {
-    if (!email.trim()) {
+    const mail = email.trim();
+    if (!mail) {
       setMsg("Escribí tu email arriba y volvé a tocar “Olvidé mi contraseña”.");
       return;
     }
-    const { error } = await createClient().auth.resetPasswordForEmail(email.trim(), {
-      redirectTo: `${location.origin}/auth/callback?next=/cuenta`,
-    });
-    setMsg(error ? error.message : "Te mandamos un email con un link para elegir una contraseña nueva.");
+    setEnviando(true);
+    setMsg("");
+    try {
+      const { error } = await createClient().auth.resetPasswordForEmail(mail, {
+        redirectTo: `${location.origin}/auth/callback?next=/cuenta`,
+      });
+      setMsg(
+        error
+          ? errorDeEnvio(error)
+          : `Pedido enviado. Si ${mail} tiene usuario en la app, en unos minutos llega un email con un link para elegir una contraseña nueva. Revisá también el spam y abrí el link en este mismo navegador.`
+      );
+    } catch {
+      setMsg("No se pudo pedir el email. Recargá la página y probá de nuevo.");
+    } finally {
+      setEnviando(false);
+    }
   }
 
   return (
@@ -54,11 +86,11 @@ export default function Login() {
           <button type="submit" disabled={busy}>
             {busy ? "Entrando…" : "Entrar"}
           </button>
-          <button type="button" className="ghost" onClick={olvide}>
-            Olvidé mi contraseña
+          <button type="button" className="ghost" onClick={olvide} disabled={enviando}>
+            {enviando ? "Enviando…" : "Olvidé mi contraseña"}
           </button>
         </div>
-        {msg && <p className="note sec">{msg}</p>}
+        {msg && <p className="note sec" role="status">{msg}</p>}
       </form>
     </main>
   );

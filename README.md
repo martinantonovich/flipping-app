@@ -72,6 +72,20 @@ Abrí la dirección de Vercel, entrá con tu email y contraseña. La primera vez
 - **Cambios futuros**: cada vez que se mergea un cambio a `main` en GitHub, Vercel publica la versión nueva sola. Mergeá desde tu cuenta de GitHub (la conectada a Vercel), porque en el plan Hobby Vercel solo despliega commits de repos privados hechos por el dueño.
 - **Comprobantes**: se guardan privados en Supabase Storage (bucket `comprobantes`, hasta 10 MB cada uno) y se abren con un link temporal.
 
+## Si no podés entrar
+**El email de "Olvidé mi contraseña" no llega.** El servicio de email que trae Supabase manda solo a las direcciones que son miembros de la organización en Supabase, y hasta 2 emails por hora. Para que les llegue a todos hay que configurar un SMTP propio en Supabase (**Authentication → Emails → SMTP Settings**). Los intentos y errores se ven en **Logs → Auth**.
+
+**Poner una contraseña nueva sin email.** En Supabase → **SQL Editor** → **New query**, pegá esto con tu email y una contraseña provisoria, y tocá **Run**:
+
+```sql
+update auth.users
+set encrypted_password = extensions.crypt('PONÉ-ACÁ-TU-CLAVE', extensions.gen_salt('bf', 10))
+where email = 'tu@email.com'
+returning email;
+```
+
+Tiene que devolver una fila con tu email; si no devuelve ninguna, ese email no tiene usuario (fijate en **Authentication → Users**). Después entrá, cambiá la contraseña desde *Ajustes → Cambiar mi contraseña* y borrá la consulta del SQL Editor.
+
 ## Desarrollo local
 ```bash
 cp .env.example .env.local   # completar con las claves
